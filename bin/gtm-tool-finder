@@ -1,0 +1,29 @@
+#!/usr/bin/env perl
+use strict;
+use warnings;
+use FindBin;
+use lib "$FindBin::Bin/../lib";
+use Getopt::Long;
+use GtmToolFinder;
+use JSON::PP;
+
+my %o = (limit => 10);
+GetOptions(\%o, 'kind=s', 'category=s', 'limit=i', 'json', 'categories', 'get=s') or die "bad options\n";
+my $c = GtmToolFinder->new;
+my $json = JSON::PP->new->canonical->pretty;
+eval {
+    if ($o{categories}) {
+        printf "%-18s %3d  %s\n", $_->{slug}, $_->{tool_count}, $_->{url} for @{ $c->categories };
+    } elsif ($o{get}) {
+        my $e = $c->get_entry($o{get});
+        print $o{json} ? $json->encode($e) : "$e->{name} [$e->{kind}]\n$e->{url}\n$e->{description}\n";
+    } else {
+        my ($entries, $total) = $c->search(q => join(' ', @ARGV), kind => $o{kind}, category => $o{category}, limit => $o{limit});
+        if ($o{json}) { print $json->encode({ total => $total, data => $entries }) }
+        else {
+            print "$_->{name} [$_->{kind}]\n  $_->{url}\n" for @$entries;
+            print scalar(@$entries) . " of $total matches\n";
+        }
+    }
+    1;
+} or do { warn "error: $@"; exit 1 };
