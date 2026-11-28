@@ -1,0 +1,10 @@
+{
+  "name": "gtm-tool-finder-perl",
+  "description": "Perl module and CLI for the free GTM Tool Finder API (OneGTMLab GTM tool directory)",
+  "sidebar": [
+    {
+      "title": "Overview",
+      "href": "/"
+    }
+  ]
+}

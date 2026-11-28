@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>gtm-tool-finder-perl | OneGTMLab</title>
+<meta name="description" content="Perl module and CLI for the free GTM Tool Finder API (OneGTMLab GTM tool directory)">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem;color:#1b1f23}pre{background:#f6f8fa;padding:1rem;overflow:auto}code{background:#f6f8fa;padding:.1em .3em}table{border-collapse:collapse}td,th{border:1px solid #d0d7de;padding:.3rem .6rem}</style>
+</head><body>
+<main>
+<h1 dir="auto">gtm-tool-finder-perl</h1>
+<p dir="auto">A Perl module and command-line tool for the free, read-only<br>
+<a href="https://gtm-tool-finder-api.jaizendra.workers.dev">GTM Tool Finder API</a>, which serves the public<br>
+<a href="https://www.onegtmlab.dev/tool-directory">OneGTMLab GTM tool directory</a>: API reviews of sales and marketing tools,<br>
+head-to-head comparisons and plain-English glossary terms. No API key. Core modules only (<code class="notranslate">HTTP::Tiny</code>, <code class="notranslate">JSON::PP</code>);<br>
+HTTPS needs <code class="notranslate">IO::Socket::SSL</code>, which ships with most Perl installs.</p>
+<h2 dir="auto">Use</h2>
+<div class="highlight highlight-source-perl" dir="auto"><pre class="notranslate"><span class="pl-k">use</span> GtmToolFinder;
+<span class="pl-k">my</span> <span class="pl-smi">$c</span> = GtmToolFinder<span class="pl-k">-&gt;</span>new;
+
+<span class="pl-k">my</span> (<span class="pl-smi">$entries</span>, <span class="pl-smi">$total</span>) = <span class="pl-smi">$c</span><span class="pl-k">-&gt;</span>search(<span class="pl-c1">q</span> <span class="pl-k">=&gt;</span> <span class="pl-s"><span class="pl-pds">'</span>enrichment<span class="pl-pds">'</span></span>, <span class="pl-c1">kind</span> <span class="pl-k">=&gt;</span> <span class="pl-s"><span class="pl-pds">'</span>tool<span class="pl-pds">'</span></span>, <span class="pl-c1">limit</span> <span class="pl-k">=&gt;</span> 5);
+<span class="pl-c1">print</span> <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">$_</span>-&gt;{name}  <span class="pl-smi">$_</span>-&gt;{url}<span class="pl-cce">\n</span><span class="pl-pds">"</span></span> <span class="pl-k">for</span> <span class="pl-smi">@$entries</span>;
+
+<span class="pl-k">my</span> <span class="pl-smi">$attio</span> = <span class="pl-smi">$c</span><span class="pl-k">-&gt;</span>get_entry(<span class="pl-s"><span class="pl-pds">'</span>attio<span class="pl-pds">'</span></span>);          <span class="pl-c"><span class="pl-c">#</span> dies with "not found" for an unknown id</span>
+<span class="pl-k">my</span> <span class="pl-smi">$cats</span>  = <span class="pl-smi">$c</span><span class="pl-k">-&gt;</span>categories;                  <span class="pl-c"><span class="pl-c">#</span> slug, name, url, tool_count</span>
+<span class="pl-k">my</span> <span class="pl-smi">$every_comparison</span> = <span class="pl-smi">$c</span><span class="pl-k">-&gt;</span>all(<span class="pl-c1">kind</span> <span class="pl-k">=&gt;</span> <span class="pl-s"><span class="pl-pds">'</span>comparison<span class="pl-pds">'</span></span>);   <span class="pl-c"><span class="pl-c">#</span> follows 100-per-page pagination</span></pre></div>
+<h2 dir="auto">Command line</h2>
+<div class="highlight highlight-source-shell" dir="auto"><pre class="notranslate">perl bin/gtm-tool-finder apollo
+perl bin/gtm-tool-finder --kind comparison --limit 5 clay
+perl bin/gtm-tool-finder --categories
+perl bin/gtm-tool-finder --get attio --json</pre></div>
+<h2 dir="auto">Test</h2>
+<div class="highlight highlight-source-shell" dir="auto"><pre class="notranslate">prove -l t/</pre></div>
+<p dir="auto">The tests call the live API, so they need an internet connection.</p>
+<p dir="auto">Built by <a href="https://www.onegtmlab.dev">OneGTMLab</a>, a GTM engineering agency. MIT licensed.</p>
+</main>
+<footer><p>Source: <a href="https://github.com/jaizendra-netizen/gtm-tool-finder-perl">github.com/jaizendra-netizen/gtm-tool-finder-perl</a>. Maintained by <a href="https://www.onegtmlab.dev">OneGTMLab</a>.</p></footer>
+</body></html>
